@@ -444,6 +444,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int index = 0, hearts = 3, correct = 0, selected = -1, seconds = totalSeconds;
   bool _finished = false;
   bool answered = false;
+  String? feedback;
   Timer? timer;
 
   Question get q => qs[index];
@@ -471,6 +472,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final ok = selected == q.answer;
     setState(() {
       answered = true;
+      feedback = ok ? 'BENAR — VICTORY!' : 'SALAH — TRY AGAIN!';
       if (ok) {
         correct++;
       } else {
@@ -489,6 +491,7 @@ class _QuizScreenState extends State<QuizScreen> {
       index++;
       selected = -1;
       answered = false;
+      feedback = null;
     });
   }
 
@@ -560,6 +563,25 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                 ),
               ),
+            if (answered && feedback != null)
+              NeonPanel(
+                color: selected == q.answer ? const Color(0xFF15966B) : const Color(0xFFCE4561),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(
+                    selected == q.answer ? Icons.emoji_events : Icons.refresh,
+                    color: selected == q.answer ? const Color(0xFF15966B) : const Color(0xFFCE4561),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    feedback!,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      color: selected == q.answer ? const Color(0xFF15966B) : const Color(0xFFCE4561),
+                    ),
+                  ),
+                ]),
+              ),
             const Spacer(),
             LinearProgressIndicator(value: (index + 1) / qs.length, color: cyan, backgroundColor: const Color(0xFFD5E5F2)),
             Align(alignment: Alignment.centerRight, child: Text('${index + 1}/${qs.length}')),
@@ -602,7 +624,19 @@ class ResultScreen extends StatelessWidget {
             Text(win ? 'VICTORY!' : 'DEFEAT',
                 style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: color, letterSpacing: 3, shadows: [Shadow(color: color, blurRadius: 20)])),
             const SizedBox(height: 16),
-            Icon(win ? Icons.emoji_events : Icons.refresh, size: 72, color: color),
+            Text(win ? '🎉  🛡️  🎉' : '💔  💪  🔁', style: const TextStyle(fontSize: 36)),
+            const SizedBox(height: 12),
+            Container(
+              width: 112,
+              height: 112,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color.withOpacity(.12),
+                border: Border.all(color: color.withOpacity(.45), width: 2),
+                boxShadow: [BoxShadow(color: color.withOpacity(.2), blurRadius: 20)],
+              ),
+              child: Icon(win ? Icons.emoji_events : Icons.refresh, size: 64, color: color),
+            ),
             const SizedBox(height: 20),
             NeonPanel(
               color: color,
@@ -622,7 +656,7 @@ class ResultScreen extends StatelessWidget {
             const SizedBox(height: 24),
             win
                 ? NeonButton('LANJUT', icon: Icons.fast_forward, onTap: () => Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const MapScreen()), (r) => r.isFirst))
-                : NeonButton('COBA LAGI', color: const Color(0xFF6256C9), onTap: () {
+                : NeonButton('TRY AGAIN!', icon: Icons.refresh, color: const Color(0xFFCE4561), onTap: () {
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => QuizScreen(sector: sector)));
                   }),
           ]),
@@ -654,4 +688,3 @@ class NetguardApp extends StatelessWidget {
         home: const MenuScreen(),
       );
 }
-
