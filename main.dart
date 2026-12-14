@@ -37,6 +37,10 @@ const questionBank = <int, List<Question>>{
         ['Local Area Network', 'Long Area Network', 'Line Access Node', 'Local Access Net'], 0, 'LAN mencakup area kecil seperti ruang lab.'),
     Question('Perangkat yang menghubungkan jaringan lokal ke internet adalah...',
         ['Hub', 'Switch', 'Router', 'Repeater'], 2, 'Router menentukan jalur antarjaringan.'),
+    Question('Fungsi utama modem dalam jaringan adalah...',
+        ['Mengubah sinyal digital dan analog', 'Memfilter virus', 'Menyimpan data', 'Memutar ulang kabel'], 0, 'Modem melakukan modulasi dan demodulasi sinyal.'),
+    Question('Protokol yang menerjemahkan nama domain menjadi alamat IP adalah...',
+        ['DNS', 'DHCP', 'FTP', 'SMTP'], 0, 'DNS memetakan nama domain ke alamat IP.'),
   ],
   2: [
     Question('Topologi yang semua perangkatnya terhubung ke satu titik pusat adalah...',
@@ -45,6 +49,10 @@ const questionBank = <int, List<Question>>{
         ['Boros kabel', 'Kabel utama putus, jaringan mati', 'Sangat mahal', 'Tidak bisa ditambah node'], 1, 'Satu kabel backbone jadi titik lemah.'),
     Question('Topologi yang setiap node terhubung ke banyak node lain disebut...',
         ['Star', 'Bus', 'Mesh', 'Tree'], 2, 'Redundansi tinggi, biaya tinggi.'),
+    Question('Pada topologi ring, data biasanya bergerak...',
+        ['Melingkar melalui node', 'Ke satu pusat saja', 'Tanpa urutan', 'Langsung ke internet'], 0, 'Data mengalir melingkar melewati perangkat yang terhubung.'),
+    Question('Perangkat yang memperkuat sinyal jaringan disebut...',
+        ['Repeater', 'Firewall', 'Scanner', 'Browser'], 0, 'Repeater memperpanjang jangkauan jaringan dengan memperkuat sinyal.'),
   ],
   3: [
     Question('Subnet mask untuk CIDR /24 adalah...',
@@ -53,6 +61,10 @@ const questionBank = <int, List<Question>>{
         ['DNS', 'DHCP', 'HTTP', 'FTP'], 1, 'DHCP = Dynamic Host Configuration Protocol.'),
     Question('Jumlah host yang bisa dipakai pada jaringan /24 adalah...',
         ['256', '255', '254', '252'], 2, '2^8 - 2 (network & broadcast).'),
+    Question('Jumlah host yang bisa dipakai pada jaringan /26 adalah...',
+        ['64', '62', '60', '32'], 1, 'Pada /26 tersedia 64 alamat, dikurangi network dan broadcast menjadi 62 host.'),
+    Question('Protokol yang digunakan untuk mentransfer halaman web adalah...',
+        ['HTTP', 'DHCP', 'SNMP', 'NTP'], 0, 'HTTP digunakan untuk komunikasi dokumen dan halaman web.'),
   ],
   4: [
     Question('Sistem yang menyaring lalu lintas jaringan berdasarkan aturan disebut...',
@@ -61,6 +73,10 @@ const questionBank = <int, List<Question>>{
         ['DDoS', 'Phishing', 'Sniffing', 'Brute force'], 1, 'Tujuannya mencuri kredensial.'),
     Question('Mengubah data menjadi bentuk tak terbaca agar aman disebut...',
         ['Kompresi', 'Enkripsi', 'Formatting', 'Caching'], 1, 'Hanya pemegang kunci yang bisa membaca.'),
+    Question('Autentikasi dua faktor menambahkan lapisan keamanan berupa...',
+        ['Faktor bukti identitas kedua', 'Password yang sama', 'Alamat MAC', 'Nama komputer'], 0, 'Contohnya password ditambah kode OTP atau sidik jari.'),
+    Question('Perangkat lunak berbahaya yang dapat merusak atau mencuri data disebut...',
+        ['Malware', 'Firewall', 'Middleware', 'Compiler'], 0, 'Malware adalah istilah untuk berbagai perangkat lunak berbahaya.'),
   ],
   5: [
     Question('Struktur kontrol untuk mengulang perintah adalah...',
@@ -69,6 +85,10 @@ const questionBank = <int, List<Question>>{
         ['Testing', 'Analisis kebutuhan', 'Maintenance', 'Deploy'], 1, 'Pahami kebutuhan sebelum membangun.'),
     Question('Bahasa query untuk mengelola basis data relasional adalah...',
         ['HTML', 'CSS', 'SQL', 'JSON'], 2, 'SQL = Structured Query Language.'),
+    Question('Dalam pemrograman berorientasi objek, cetak biru untuk membuat objek disebut...',
+        ['Class', 'Variable', 'Loop', 'Table'], 0, 'Class mendefinisikan atribut dan perilaku objek.'),
+    Question('Tahap yang memeriksa apakah aplikasi bekerja sesuai kebutuhan adalah...',
+        ['Testing', 'Desain logo', 'Perawatan kabel', 'Konfigurasi IP'], 0, 'Testing memastikan fitur dan hasilnya sesuai kebutuhan.'),
   ],
 };
 
@@ -612,58 +632,168 @@ class ResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = win ? cyan : const Color(0xFFCE4561);
+    final color = win ? const Color(0xFF15966B) : const Color(0xFFCE4561);
+    final title = win ? 'MISI BERHASIL' : 'MISI GAGAL';
+    final subtitle = win
+        ? 'Virax berhasil dikalahkan. Jaringan kembali aman.'
+        : 'Pertahanan belum pulih. Coba lagi dengan strategi baru.';
     return Scaffold(
       body: CyberBackground(
         colors: win
-            ? const [Color(0xFFEAF6FF), Color(0xFFF8FBFF)]
-            : const [Color(0xFFFFF0F2), Color(0xFFFFF8F8)],
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text(win ? 'VICTORY!' : 'DEFEAT',
-                style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: color, letterSpacing: 3, shadows: [Shadow(color: color, blurRadius: 20)])),
-            const SizedBox(height: 16),
-            Text(win ? '🎉  🛡️  🎉' : '💔  💪  🔁', style: const TextStyle(fontSize: 36)),
-            const SizedBox(height: 12),
-            Container(
-              width: 112,
-              height: 112,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: color.withOpacity(.12),
-                border: Border.all(color: color.withOpacity(.45), width: 2),
-                boxShadow: [BoxShadow(color: color.withOpacity(.2), blurRadius: 20)],
-              ),
-              child: Icon(win ? Icons.emoji_events : Icons.refresh, size: 64, color: color),
-            ),
-            const SizedBox(height: 20),
-            NeonPanel(
-              color: color,
-              child: Column(children: [
-                Text(win ? 'Kamu berhasil mengalahkan Virax!' : 'Kamu kalah...\nCoba pelajari lagi materinya dan tingkatkan strateginya!',
-                    textAlign: TextAlign.center),
-                if (win) ...[
-                  const SizedBox(height: 12),
-                  const Text('Hadiah', style: TextStyle(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 8),
-                  const Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                    Text('EXP +120'), Text('Koin +150'), Text('Bintang +1'),
+            ? const [Color(0xFFEAF6FF), Color(0xFFF6FBFF)]
+            : const [Color(0xFFFFF1F3), Color(0xFFFFF8F9)],
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(22),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(24, 26, 24, 28),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: win
+                          ? const [Color(0xFF123D69), Color(0xFF0877A8)]
+                          : const [Color(0xFF69384A), Color(0xFFB64E67)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(color: color.withOpacity(.22), blurRadius: 26, offset: const Offset(0, 12)),
+                    ],
+                  ),
+                  child: Column(children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(.13),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: Colors.white.withOpacity(.2)),
+                      ),
+                      child: Text(
+                        'SEKTOR ${sector.id}  •  SELESAI',
+                        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    Container(
+                      width: 94,
+                      height: 94,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withOpacity(.13),
+                        border: Border.all(color: Colors.white.withOpacity(.3), width: 1.5),
+                      ),
+                      child: Icon(
+                        win ? Icons.verified_rounded : Icons.shield_outlined,
+                        size: 52,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 29,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 9),
+                    Text(
+                      subtitle,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Color(0xFFE7F2FA), fontSize: 14, height: 1.5),
+                    ),
                   ]),
-                ],
+                ),
+                const SizedBox(height: 18),
+                NeonPanel(
+                  color: color.withOpacity(.35),
+                  padding: const EdgeInsets.all(18),
+                  child: win
+                      ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          const Text(
+                            'HADIAH MISI',
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 1.2, color: Color(0xFF52708D)),
+                          ),
+                          const SizedBox(height: 14),
+                          Row(children: [
+                            _RewardItem(icon: Icons.bolt_rounded, label: 'PENGALAMAN', value: '+120 EXP', color: color),
+                            const SizedBox(width: 10),
+                            _RewardItem(icon: Icons.monetization_on_rounded, label: 'KOIN', value: '+150', color: const Color(0xFFE3A62F)),
+                          ]),
+                        ])
+                      : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Icon(Icons.lightbulb_outline_rounded, color: color, size: 23),
+                          const SizedBox(width: 11),
+                          const Expanded(
+                            child: Text(
+                              'Pelajari kembali jawaban yang keliru. Setiap percobaan membuat pertahananmu lebih kuat.',
+                              style: TextStyle(fontSize: 13, height: 1.5, color: Color(0xFF425F78)),
+                            ),
+                          ),
+                        ]),
+                ),
+                const SizedBox(height: 20),
+                win
+                    ? NeonButton(
+                        'LANJUTKAN',
+                        icon: Icons.arrow_forward_rounded,
+                        onTap: () => Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (_) => const MapScreen()),
+                          (r) => r.isFirst,
+                        ),
+                      )
+                    : NeonButton(
+                        'ULANGI MISI',
+                        icon: Icons.replay_rounded,
+                        color: color,
+                        onTap: () => Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (_) => QuizScreen(sector: sector)),
+                        ),
+                      ),
               ]),
             ),
-            const SizedBox(height: 24),
-            win
-                ? NeonButton('LANJUT', icon: Icons.fast_forward, onTap: () => Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const MapScreen()), (r) => r.isFirst))
-                : NeonButton('TRY AGAIN!', icon: Icons.refresh, color: const Color(0xFFCE4561), onTap: () {
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => QuizScreen(sector: sector)));
-                  }),
-          ]),
+          ),
         ),
       ),
     );
   }
+}
+
+class _RewardItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  const _RewardItem({required this.icon, required this.label, required this.value, required this.color});
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          decoration: BoxDecoration(
+            color: color.withOpacity(.08),
+            borderRadius: BorderRadius.circular(17),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(icon, color: color, size: 21),
+            const SizedBox(height: 10),
+            Text(label, style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700, letterSpacing: .6, color: Color(0xFF6D8295))),
+            const SizedBox(height: 3),
+            Text(value, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: color)),
+          ]),
+        ),
+      );
 }
 
 // ===================== main.dart =====================
@@ -682,7 +812,14 @@ class NetguardApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(useMaterial3: true, colorScheme: ColorScheme.fromSeed(seedColor: cyan, brightness: Brightness.light)).copyWith(
           scaffoldBackgroundColor: canvas,
-          textTheme: ThemeData.light().textTheme.apply(bodyColor: ink, displayColor: ink),
+          textTheme: ThemeData.light().textTheme.apply(bodyColor: ink, displayColor: ink).copyWith(
+                headlineLarge: const TextStyle(fontSize: 32, height: 1.15, fontWeight: FontWeight.w800, letterSpacing: -.7, color: ink),
+                headlineMedium: const TextStyle(fontSize: 26, height: 1.2, fontWeight: FontWeight.w800, letterSpacing: -.4, color: ink),
+                titleLarge: const TextStyle(fontSize: 20, height: 1.25, fontWeight: FontWeight.w700, letterSpacing: -.2, color: ink),
+                titleMedium: const TextStyle(fontSize: 16, height: 1.3, fontWeight: FontWeight.w700, color: ink),
+                bodyLarge: const TextStyle(fontSize: 16, height: 1.5, color: ink),
+                bodyMedium: const TextStyle(fontSize: 14, height: 1.45, color: ink),
+              ),
           appBarTheme: const AppBarTheme(backgroundColor: Colors.transparent, foregroundColor: ink, elevation: 0),
         ),
         home: const MenuScreen(),
